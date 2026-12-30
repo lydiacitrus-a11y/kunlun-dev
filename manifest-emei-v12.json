@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "峨眉",
+  "short_name": "峨眉",
+  "description": "私人的虚拟手机与角色世界",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eae1ef",
+  "theme_color": "#d8cde8",
+  "icons": [
+    {
+      "src": "./emei-silver-v12-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./emei-silver-v12-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./emei-silver-v12-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
