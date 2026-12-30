@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "昆仑（开发版）",
+  "short_name": "昆仑开发版",
+  "description": "私人的虚构角色世界与聊天档案",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f1e9",
+  "theme_color": "#214c3e",
+  "icons": [
+    {
+      "src": "./kunlun-icon-v109-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./kunlun-icon-v109-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./kunlun-icon-v109-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
