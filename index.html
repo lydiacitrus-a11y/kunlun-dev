@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4f1e9"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="峨眉"><meta name="application-name" content="峨眉"><link rel="manifest" href="./manifest-emei-v12.json"><link rel="icon" type="image/png" sizes="180x180" href="./emei-silver-v12-180.png"><link rel="icon" type="image/png" sizes="192x192" href="./emei-silver-v12-192.png"><link rel="icon" type="image/png" sizes="512x512" href="./emei-silver-v12-512.png"><link rel="apple-touch-icon" sizes="180x180" href="./emei-silver-v12-180.png"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>峨眉 · 私人角色世界 V2.0</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4f1e9"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="峨眉"><meta name="application-name" content="峨眉"><link rel="manifest" href="./manifest-emei-v12.json"><link rel="icon" type="image/png" sizes="180x180" href="./emei-silver-v12-180.png"><link rel="icon" type="image/png" sizes="192x192" href="./emei-silver-v12-192.png"><link rel="icon" type="image/png" sizes="512x512" href="./emei-silver-v12-512.png"><link rel="apple-touch-icon" sizes="180x180" href="./emei-silver-v12-180.png"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>峨眉 · 私人角色世界 V2.1</title>
 
 <style id="emei20-boot">
 #emeiBoot20{position:fixed;inset:0;z-index:30000;background:radial-gradient(ellipse at 60% 28%,#f2ebf7,#e3dced 52%,#f6f0e9);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#524560;font-family:serif}
@@ -2488,6 +2488,86 @@ body.qn13-native[data-qn13-view=chat] .message.user .bubble{
 #emeiShell .em19-widget-example{position:relative;border-radius:13px;padding:10px 13px;box-sizing:border-box;display:grid;gap:5px}
 #emeiShell .em19-widget-example small{color:var(--em-ink);opacity:1;font-size:11px}
 #emeiShell .em19-widget-caption>small{color:var(--em-muted);font-size:11px;line-height:1.5}
+</style><style id="qn21-video">
+/* V2.1 chat background only; native bubble and layout styles unchanged. */
+body.qn13-native[data-qn13-view=chat] #wallpaperLayer.em19-media-host{overflow:hidden;isolation:isolate}
+body.qn13-native[data-qn13-view=chat] #wallpaperLayer>.em19-media-layer{z-index:0;pointer-events:none}
+body.qn13-native[data-qn13-view=chat] #wallpaperLayer>#wallpaperShade{z-index:1;pointer-events:none}
+body:not(.qn13-native) #wallpaperLayer>.em19-media-layer,body.qn13-native:not([data-qn13-view=chat]) #wallpaperLayer>.em19-media-layer{display:none!important}
+.qn21-video-entry{margin:14px 0;padding:14px;border:1px solid var(--em-line);border-radius:17px;background:var(--em-card)}
+.qn21-video-entry p{font-size:12px;line-height:1.5;color:var(--em-muted)}
+.qn21-video-entry button{width:100%}
+</style>
+<style id="compose21Style">
+/* Shared mobile chat composer — all values measured from the real dock.
+   The safe-area belongs to padding, never to a second bottom offset. */
+html body #aiDock.ai-dock.compose21-active{
+  position:fixed!important;
+  inset:auto auto var(--compose21-vv-bottom,0px) 50%!important;
+  width:min(760px,100%)!important;
+  max-width:100%;
+  transform:translateX(-50%)!important;
+  box-sizing:border-box;
+  padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px))!important;
+  border-top:1px solid var(--line,#d5d1c3);
+  z-index:29;
+}
+html body.compose21-keyboard #aiDock.compose21-active{
+  padding-bottom:7px!important;
+}
+html body:not(.immersive):not(.space-open) #app.v9-chat .content{
+  padding-bottom:var(--compose21-reserve,76px)!important;
+}
+html body.immersive #app.v9-chat .content,
+html body.space-open #app.v9-chat .content{
+  padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;
+}
+#aiDock .compose21-toolbar{
+  margin:0 0 6px!important;
+  overflow-x:auto;
+  scrollbar-width:none;
+  flex-wrap:nowrap;
+  min-width:0;
+}
+#aiDock .compose21-toolbar::-webkit-scrollbar{display:none}
+#aiDock .compose21-toolbar .ai-icon-btn{flex:none;min-height:34px;padding:6px 9px}
+#aiDock .compose21-toolbar[hidden],#aiDock .compose21-status[hidden]{display:none!important}
+#aiDock .compose21-main-row{align-items:flex-end;gap:6px;min-width:0}
+#aiDock #aiText.compose21-text{
+  flex:1 1 auto;
+  display:block;
+  min-width:0;
+  width:100%;
+  box-sizing:border-box;
+  min-height:44px!important;
+  height:44px;
+  max-height:46vh;
+  margin:0;
+  padding:9px 10px!important;
+  font-size:16px!important;
+  line-height:1.45!important;
+  resize:none!important;
+  overflow-x:hidden;
+  overflow-y:hidden;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  border-radius:12px;
+  text-align:left;
+}
+#aiDock .compose21-main-row .ai-send{height:44px;min-height:44px!important;padding:7px 12px;align-self:flex-end}
+#aiDock #compose21ToolsToggle{
+  flex:none;width:35px;min-width:35px;height:44px;min-height:44px;
+  display:grid;place-items:center;align-self:flex-end;
+  border:1px solid var(--line,#d9d8c9);border-radius:12px;padding:0;
+  background:var(--panel,#f5f3e9);color:var(--ink,#435947);font-size:20px;line-height:1;
+}
+#aiDock #compose21ToolsToggle[aria-expanded="true"]{color:var(--green,#557b68);background:var(--green-soft,var(--bg))}
+#aiDock .compose21-main-row .ai-send[data-compose21-mode="abort"]{background:#a76b57}
+#aiDock .compose21-status{margin:5px 2px 0!important;line-height:1.4;font-size:11px;max-height:44px;overflow:auto;overflow-wrap:anywhere}
+@media(max-width:355px){#aiDock.compose21-active{padding-left:6px!important;padding-right:6px!important}#aiDock .compose21-main-row{gap:4px}#aiDock #compose21ToolsToggle{width:31px;min-width:31px}#aiDock .compose21-main-row .ai-send{padding-inline:8px}}
+
 </style></head>
 <body><div id="emeiBoot20" role="status"><strong>峨 眉</strong><small>EMEI · 私人世界</small><p>正在打开你的本地世界…</p><div class="em20-load-line"></div></div><div id="wallpaperLayer" aria-hidden="true"><div id="wallpaperShade"></div></div><div class="app" id="app">
 <header class="top"><div class="topline"><div class="brand"><div class="mark"><img src="data:image/png;base64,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" alt="昆仑图标"></div><div><h1>昆仑</h1><small>把对话，好好收藏起来 · V10.21</small></div></div><div class="top-controls"><button class="iconbtn" id="menuToggle" aria-label="展开操作菜单" title="操作菜单">☰</button><button class="iconbtn" id="profileBtn" aria-label="角色设置" title="角色资料与外观">☷</button></div></div>
@@ -3358,12 +3438,12 @@ async function aiContinue(a,text,retry=false){
  try{
   if(!retry){let msg=aiMessage('user',text);await aiUpdate(a,{messages:[...a.messages,msg]});aiInputDraft.delete(id)}
   let current=aiFindArchive(id);if(!current)return;let {ctx,prompt}=aiPrompt(current,text,'继续最后一条用户发言。仅输出角色的下一条自然回复（支持 Markdown），不要重复用户的消息，不要输出角色标签。');
-  aiStatus.set(id,'正在生成 · 使用 '+ctx.count+' / '+ctx.total+' 条历史消息');if(tab==='chat'&&activeId===id){render();requestAnimationFrame(()=>window.scrollTo(0,document.documentElement.scrollHeight))}
+  aiStatus.set(id,'正在生成 · 使用 '+ctx.count+' / '+ctx.total+' 条历史消息');if(tab==='chat'&&activeId===id){render()}
   let reply=await aiRequest(pair.p,pair.key,aiRoleSystem(current),prompt,{signal:ctrl.signal});
   if(ctrl.signal.aborted||!aiFindArchive(id))return;
   current=aiFindArchive(id);await aiUpdate(current,{messages:[...current.messages,aiMessage('assistant',reply,pair.p.model)]});
   aiStatus.set(id,'已保存 · '+pair.p.label);
-  if(tab==='chat'&&activeId===id){render();requestAnimationFrame(()=>window.scrollTo(0,document.documentElement.scrollHeight))}else if(!spaceState)render();
+  if(tab==='chat'&&activeId===id){render()}else if(!spaceState)render();
  }catch(e){aiStatus.set(id,'未生成回复：'+aiErrorMessage(e,pair.key)+'。可重试，已保存的用户消息不会重复添加。');if(tab==='chat'&&activeId===id)aiRenderComposer()}
  finally{aiBusy.delete(id);if(tab==='chat'&&activeId===id)aiRenderComposer()}
 }
@@ -4470,9 +4550,9 @@ aiPrompt=function(a,query,task,role='assistant'){
 /* Replace normal continuation only: user message is saved before compression, and no duplicate chat turn is introduced. */
 aiContinue=async function(a,text,retry=false){
  if(aiBusy.has(a.id))return;let pair;try{pair=aiTryProvider(a,'assistant','chat')}catch(e){alert(e.message);aiProviderDialog();return}let id=a.id,ctrl=new AbortController();aiBusy.set(id,{ctrl,kind:'chat'});aiStatus.set(id,'正在准备本次聊天上下文…');aiComposerOpen.add(id);aiRenderComposer();
- try{if(!retry){let msg=aiMessage('user',text);await aiUpdate(a,{messages:[...a.messages,msg]});aiInputDraft.delete(id)}let current=aiFindArchive(id);if(!current)return;let progress=t=>{aiStatus.set(id,t);if(tab==='chat'&&activeId===id)aiRenderComposer()};if(tab==='chat'&&activeId===id){render();requestAnimationFrame(()=>window.scrollTo(0,document.documentElement.scrollHeight))}
+ try{if(!retry){let msg=aiMessage('user',text);await aiUpdate(a,{messages:[...a.messages,msg]});aiInputDraft.delete(id)}let current=aiFindArchive(id);if(!current)return;let progress=t=>{aiStatus.set(id,t);if(tab==='chat'&&activeId===id)aiRenderComposer()};if(tab==='chat'&&activeId===id){render()}
   let compressed=await context104Compress(current,pair,{signal:ctrl.signal,onProgress:progress});if(ctrl.signal.aborted||!aiFindArchive(id)){aiStatus.set(id,'已停止，用户消息已保存，可重试回复。');return}current=aiFindArchive(id);let {ctx,prompt,system}=context104ChatPrompt(current,text,'继续最后一条用户发言。仅输出角色的下一条自然回复（支持 Markdown），不要重复用户的消息，不要输出角色标签。');let note=compressed.state==='failed'?'（压缩失败，已回退）':compressed.state==='success'?'（本轮完成增量压缩）':ctx.summaryCovered?'（沿用摘要至 #'+ctx.summaryCovered+'，本轮未重新压缩）':'（本轮未压缩）';progress('正在生成 · '+ctx.chars+'/'+ctx.budget+' 字符 · '+ctx.count+'/'+ctx.total+' 条原文'+note+(ctx.uncoveredOmittedCount?' · 预算内未纳入摘要或原文 '+ctx.uncoveredOmittedCount+' 条（原文仍保留）':''));let reply=await aiRequest(pair.p,pair.key,system,prompt,{signal:ctrl.signal});if(ctrl.signal.aborted||!aiFindArchive(id))return;
-  current=aiFindArchive(id);await aiUpdate(current,{messages:[...current.messages,aiMessage('assistant',reply,pair.p.model)]});aiStatus.set(id,'已保存 · '+pair.p.label+(ctx.summaryCovered?' · 使用增量摘要':'')+(compressed.state==='failed'?' · 本轮压缩失败已回退':'') );if(tab==='chat'&&activeId===id){render();requestAnimationFrame(()=>window.scrollTo(0,document.documentElement.scrollHeight))}else if(!spaceState)render()
+  current=aiFindArchive(id);await aiUpdate(current,{messages:[...current.messages,aiMessage('assistant',reply,pair.p.model)]});aiStatus.set(id,'已保存 · '+pair.p.label+(ctx.summaryCovered?' · 使用增量摘要':'')+(compressed.state==='failed'?' · 本轮压缩失败已回退':'') );if(tab==='chat'&&activeId===id){render()}else if(!spaceState)render()
  }catch(e){aiStatus.set(id,'未生成回复：'+aiErrorMessage(e,pair.key)+'。可重试，已保存的用户消息不会重复添加。');if(tab==='chat'&&activeId===id)aiRenderComposer()}
  finally{aiBusy.delete(id);if(tab==='chat'&&activeId===id)aiRenderComposer()}
 };
@@ -4647,7 +4727,7 @@ function perf104RenderItems(a,items){
  scroll19Pending.delete(key);
  // Explicit search/index jump outranks reading position. Fresh entry defaults
  // to newest message; a previously read history returns to its exact anchor.
- let explicit=pending!==undefined,latest=!explicit&&(continuing||!saved||saved.latest),index=Math.max(0,Math.min(total-1,explicit?pending:latest?total-1:saved.index));
+ let fresh=compose21TakeEntry(a,key),explicit=pending!==undefined,latest=!explicit&&(fresh||!saved||saved.latest),index=Math.max(0,Math.min(total-1,explicit?pending:latest?total-1:saved.index));
  let latestChapterStart=0;try{latestChapterStart=chapter107List(a).at(-1)?.start||0}catch(_){}
  scroll19View={a,key,host,items,total,latestChapterStart,chunks:[],mounted:new Set(),lock:0,cache:null};
  let v=scroll19View;
@@ -4667,7 +4747,7 @@ jump=function(index){perf104SetIndex(active(),index);return perf104BaseJump(inde
 v91Jump=function(index){let immersive=document.body.classList.contains('immersive');perf104SetIndex(active(),index);let result=perf104BaseSearchJump(index);if(immersive){document.body.classList.add('immersive');$('exitFull')?.classList.remove('hidden')}return result};
 chat103AfterChange=function(a,index=null){if(a)perf104SetIndex(a,index===null?a.messages.length-1:index);return perf104BaseAfterChange(a,index)};
 chat103Scroll=function(where){let a=active();if(tab!=='chat'||!a)return;let i=where==='top'?0:Math.max(0,a.messages.length-1),v=scroll19View;if(v?.key!==scroll19Key(a)){perf104SetIndex(a,i);render();v=scroll19View}if(!v)return;scroll19Ensure(v,i);window.scrollTo(0,where==='top'?0:Math.max(document.body.scrollHeight,document.documentElement.scrollHeight));scroll19Schedule()};
-aiContinue=async function(a,text,retry=false){if(retry&&a&&!aiBusy.has(a.id))perf104SetIndex(a,a.messages.length-1);return perf104BaseContinue(a,text,retry)};
+aiContinue=async function(a,text,retry=false){return perf104BaseContinue(a,text,retry)};
 window.scroll19Status=()=>{let v=scroll19View;return v?{total:v.total,chunks:v.chunks.length,mountedChunks:v.mounted.size,mountedMessages:v.host.querySelectorAll('article.message').length,key:v.key}:null};
 
 /* Normalization is unchanged, but ordinary prose bypasses per-message temporary DOM.
@@ -8895,7 +8975,7 @@ E.register('settings',ctx=>{
  '<section class="em-card"><h3>世界天气</h3><p>这是当前人物的虚构世界天气，不访问真实定位。</p><input class="em-field" id="emWeatherName" maxlength="28" placeholder="例如 小雨、晴朗" value="'+e(E.state(archive,role).weatherLabel||'')+'"><input class="em-field" id="emWeatherTemp" maxlength="12" placeholder="温度 / 自定义文字，例如 19°C" value="'+e(E.state(archive,role).weatherTemp||'')+'"><button class="em-btn" id="emWeatherSave">保存天气</button></section>'+
  '<section class="em-card"><h3>自定义 App 图标</h3><p>昆仑保留原有金色山景图标。</p><select class="em-field" id="emIconPicker">'+Object.entries(defs).filter(([k])=>k!=='kunlun'&&k!=='kitchen').map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><input class="em-field" id="emIconFile" type="file" accept="image/*"><button class="em-btn" id="emIconReset">恢复选中 App 默认图标</button></section>'+
  '<section class="em-card"><h3>桌面排序</h3><p>长按桌面图标或组件，进入编辑模式自由拖拽。箭头顺序仅用于默认桌面；自定义位置请回桌面编辑。</p>'+pref.order.map((id,i)=>'<div class="em-setting-line"><span>'+defs[id]+'</span><div><button class="em-btn em-small" data-order="'+id+'" data-dir="-1" '+(!i?'disabled':'')+'>↑</button><button class="em-btn em-small" data-order="'+id+'" data-dir="1" '+(i===pref.order.length-1?'disabled':'')+'>↓</button></div></div>').join('')+'</section>'+
- '<section class="em-card"><h3>AI 控制台</h3><p>查看模型用量、管理密钥和全局自动互动。</p><button class="em-btn" data-em-go="api">打开 AI 控制台</button></section><section class="em-card"><h3>本地资料 · 峨眉 2.0</h3><p>原昆仑与峨眉的新 App 都保存在本机，不上传聊天或 API 密钥。世界与人物独立。全量档案备份仍可从昆仑内使用。</p><button class="em-btn" id="emBackup">下载档案备份</button><button class="em-btn" id="emImport">进入昆仑导入 / 恢复</button><button class="em-btn" id="emResetPrefs">恢复默认桌面外观（不影响存档）</button></section></div>';
+ '<section class="em-card"><h3>AI 控制台</h3><p>查看模型用量、管理密钥和全局自动互动。</p><button class="em-btn" data-em-go="api">打开 AI 控制台</button></section><section class="em-card"><h3>本地资料 · 峨眉 2.1</h3><p>原昆仑与峨眉的新 App 都保存在本机，不上传聊天或 API 密钥。世界与人物独立。全量档案备份仍可从昆仑内使用。</p><button class="em-btn" id="emBackup">下载档案备份</button><button class="em-btn" id="emImport">进入昆仑导入 / 恢复</button><button class="em-btn" id="emResetPrefs">恢复默认桌面外观（不影响存档）</button></section></div>';
  el.querySelectorAll('[data-theme-choice]').forEach(b=>b.onclick=()=>{if(savePrefs({theme:b.dataset.themeChoice})){applyLook();ctx.refresh()}});
  const btn=(id,fn)=>{const k=el.querySelector('#'+id);if(k)k.onclick=fn};const inp=id=>el.querySelector('#'+id);const persist=async(input,max,onDone)=>{try{let val=await imageFromFile(input.files[0],max);if(scene==='app'&&chosenApp==='settings')onDone(val)}catch(e){alert(e.message||'无法读取图片')}};
  inp('emWallpaper').onchange=e=>persist(e.target,1500,v=>{if(savePrefs({walls:{...pref.walls,[pref.theme]:v}}))ctx.refresh()});
@@ -8998,9 +9078,50 @@ function giftState(cur,from,to,rc){
  let rec={id:rc.id,itemId:item.id,kind:item.kind,name:item.name,sender:from,recipient:to,senderName:rc.senderName,recipientName:rc.recipientName,message:rc.message,createdAt:rc.createdAt,source:'catalog',generated:rc.generated,reply:'',displayPostId:'',gift19Life:rc.gift19Life===true};
  src.sent.push({...rec});dst.received.push({...rec});if(typeof gift108Log==='function')gift108Log(src,'赠给 '+rc.recipientName+' · '+rc.item.name);return d;
 }
+// Completed warehouse gift from a role to the player: local, receipt-backed
+// space entry. No model requests, no gift quota admission or follow-up API.
+function warehouse21Caption(rc){
+ const item=rc.item||{},name=str(item.name,100),who=str(rc.recipientName,100),count=rc.qty>1?' × '+rc.qty:'',kind=str(item.kind,40).toLowerCase();
+ // Inventory's public item description only; never disclose private gift message.
+ let desc=str(item.detail,500).replace(/[\r\n]+/g,' ').trim();
+ if(/密钥|密码|身份证|银行卡|手机号|住址|https?:|私密|孕|性行为/i.test(desc))desc='';
+ if(desc.length>72){let split=desc.match(/^[^。！？；]{1,68}[。！？；]/);desc=split?split[0]:'';}
+ if(desc&&!/[。！？；]$/.test(desc))desc+='。';
+ if(desc&&desc.includes(name))return '今日送给'+who+'：'+name+count+'。'+desc;
+ const suffix=kind==='flower'||kind==='bouquet'?'送一份花意。':['fruit','vegetable','ingredient','mushroom','fish','seafood','food','dish','meal','baking','cook','drink'].includes(kind)?'给她的餐桌添一份心意。':['jewelry','watch','accessory'].includes(kind)?'赠她一件小收藏。':['art','artwork','painting','collectible'].includes(kind)?'把这件收藏赠予她。':'一份小小的心意。';
+ return '送给'+who+'的'+name+count+'。'+(desc||suffix);
+}
+function warehouse21Post(cur,rc,gift){
+ if(rc.recipient!=='user'||rc.sender==='user'||!aiActors(cur).includes(rc.sender))return null;
+ const r=rc.sender,sp=aiCloneSpace(cur,r),existing=sp.posts.find(p=>p.stock13Ref?.id===rc.id||p.gift108Ref?.receiptId===rc.id);
+ if(existing)return {sp,id:existing.id};
+ const id='warehouse21-'+newid(),key=rc.item.artKey||rc.item.sku||'',farmLater=/^(farm-|dish-)/.test(key)&&window.emeiLazy20&&window.emeiLazy20.status('farm')!=='ready',art=farmLater?'':lookup(rc.item),post={id,text:warehouse21Caption(rc),images:typeof validSpaceImage==='function'&&validSpaceImage(art)?[art]:[],createdAt:rc.createdAt,liked:false,comments:[],privacy107:{mode:'selected',roles:roles(cur).filter(k=>k!==r)},stock13Ref:{id:rc.id,sku:rc.item.sku},warehouse21Local:true};
+ if(gift){
+  const legacy=gift108Edit(gift,r).sent.find(v=>v.id===rc.id);
+  if(legacy){legacy.displayPostId=id;legacy.displayedAt=Date.now();post.gift108Ref={itemId:legacy.itemId,receiptId:legacy.id};post.gift109AutoDisplay=true;post.gift109Model=false;}
+ }
+ sp.posts.push(post);
+ return {sp,id};
+}
+const warehouse21LegacyPostArt=gift108PostArt;
+gift108PostArt=function(a,r,p){
+ if(!p?.warehouse21Local||!p.stock13Ref)return warehouse21LegacyPostArt(a,r,p);
+ if(p.images?.length)return '';
+ const rc=receipts(a,r).find(v=>v.id===p.stock13Ref.id&&v.sender===r&&v.recipient==='user'&&v.item?.sku===p.stock13Ref.sku);
+ if(!rc)return warehouse21LegacyPostArt(a,r,p);
+ const key=rc.item.artKey||rc.item.sku||'',farmLater=/^(farm-|dish-)/.test(key)&&window.emeiLazy20&&window.emeiLazy20.status('farm')!=='ready',asset=farmLater?'':lookup(rc.item),legacy=rc.item.legacyGift&&typeof gift108Item==='function'&&gift108Item(rc.item.legacyGift),loading=/^(farm-|dish-)/.test(key)&&window.emeiLazy20&&['idle','loading'].includes(window.emeiLazy20.status('farm'));
+ const art=asset||legacy||loading?S.art(rc.item):'<small>原物品图暂不可用</small>';
+ return '<div class="gift108-post-art warehouse21-post-art">'+art+'<div><b>'+esc0(rc.item.name)+'</b><small>赠予 '+esc0(rc.recipientName)+'</small></div></div>';
+};
 S.transfer=async(a,from,to,sku,qty=1,message='',receiptId='',opts={})=>{
  ensureAtomic();if(!a||from===to||!positive(qty)||!skuOk(sku))throw Error('请选择同世界的其他角色与有效数量。');qty=Number(qty);
  let id=receiptId?str(receiptId,120):'stock13gift-'+newid();if(!skuOk(id)||id!==String(receiptId||id).trim())throw Error('交易编号无效。');
+ // Art is an optional local asset; if offline, receipts still commit and
+ // the exact warehouse artwork is resolved lazily when displaying the post.
+ if(from!=='user'&&to==='user'){
+  const i=rows(current(a),from).find(v=>v.sku===sku),key=i?.artKey||i?.sku||'';
+  if(i&&/^(farm-|dish-)/.test(key)&&window.emeiLazy20&&window.emeiLazy20.status('farm')!=='ready'){try{await Promise.race([window.emeiLazy20.ensure('farm'),new Promise(ok=>setTimeout(ok,5000))])}catch(_){}}
+ }
  const result=await E.atomic(a,cur=>{
   if(!cur||!valid(cur,from)||!valid(cur,to)||from===to)throw Error('只可赠给这个世界里现有的其他角色。');
   const prior=receipts(cur,from).find(x=>x.id===id);if(prior){if(prior.sender!==from||prior.recipient!==to||prior.item.sku!==sku||prior.qty!==qty)throw Error('赠礼编号冲突。');return {result:cp(prior)}}
@@ -9008,10 +9129,11 @@ S.transfer=async(a,from,to,sku,qty=1,message='',receiptId='',opts={})=>{
   const item=rows(cur,from).find(x=>x.sku===sku);if(!item||item.qty<qty)throw Error('实际库存不足，礼物可能已送出或卖出。');
   let snap={...item,qty,legacyGift:item.legacyGift||str(opts?.legacyGift,128),source:'gift',updatedAt:Date.now()},rc={id,item:snap,qty,sender:from,recipient:to,senderName:nameOf(cur,from),recipientName:nameOf(cur,to),message:str(message,300),createdAt:Date.now(),generated:!!opts?.generated,legacy:false,postId:'',gift19Life:from==='user'&&to!=='user'};
   const gift=giftState(cur,from,to,rc);if(gift)rc.legacy=true;
-  let rolePatches={[from]:{...S.plan(cur,from,{remove:[{sku,qty}]}),stock13Receipts:[...receipts(cur,from),cp(rc)]},[to]:{...S.plan(cur,to,{add:[snap]}),stock13Receipts:[...receipts(cur,to),cp(rc)]}};
-  return {rolePatches,archivePatch:gift?{gift108:gift}:{},result:cp(rc)};
+  const localPost=warehouse21Post(cur,rc,gift),senderReceipt=localPost?{...rc,postId:localPost.id}:rc;
+  let rolePatches={[from]:{...S.plan(cur,from,{remove:[{sku,qty}]}),stock13Receipts:[...receipts(cur,from),cp(senderReceipt)]},[to]:{...S.plan(cur,to,{add:[snap]}),stock13Receipts:[...receipts(cur,to),cp(rc)]}};
+  return {rolePatches,archivePatch:{...(gift?{gift108:gift}:{}),...(localPost?{spaces:{...(cur.spaces||{}),[from]:localPost.sp}}:{})},result:cp(senderReceipt)};
  });
- if(result?.legacy&&typeof gift111Enqueue==='function')try{await gift111Enqueue(current(a),result)}catch(e){console.warn('实物已送达，旧礼物晒礼队列稍后处理',e)}
+ if(result?.legacy&&!(result.sender!=='user'&&result.recipient==='user'&&result.postId)&&typeof gift111Enqueue==='function')try{await gift111Enqueue(current(a),result)}catch(e){console.warn('实物已送达，旧礼物晒礼队列稍后处理',e)}
  if(typeof gift108RefreshFeed==='function')try{gift108RefreshFeed()}catch(_){}
  if(result?.gift19Life===true&&result.sender==='user')E.Life19Schedule?.();
  return result;
@@ -9877,13 +9999,57 @@ function nb18BindMovement(c,root,n){
  let play=root.querySelector('[data-nb18-moveplay]'),ripple=root.querySelector('.em-nb18-ripple');if(play)play.onclick=()=>{ripple.classList.remove('playing');void ripple.offsetWidth;ripple.classList.add('playing');setTimeout(()=>ripple.classList.remove('playing'),1800)};
  let add=root.querySelector('[data-nb18-movenote]');if(add)add.onclick=()=>nb18MemoryEditor(c,n,'movement');
 }
+
+/* V2.1: Fictional monthly draft; strictly no historical context. */
+function nb21BindDraft(c,box,kind){
+ const b=box.querySelector('[data-nb21-ai]');if(!b)return;
+ const form=box.querySelector('form'),submit=form.querySelector('[type=submit]');
+ b.onclick=async()=>{
+  const day=form.elements.day.value,month=Number(form.elements.month.value),field=form.elements.text;
+  if(!validDate(day)||!Number.isInteger(month)||month<1||month>10){errorLine(form,'请选择有效故事日期与月份。');return}
+  if(field.value.trim()&&!confirm('重新生成会替换当前未保存的草稿。继续？'))return;
+  let a=liveArchive(c.archive),r=c.role,key='',ctrl,claimed=false,outcome='';
+  if(!archiveRole(a,r)){errorLine(form,'请先选择成年男性故事角色。');return}
+  if(aiBusy.has(a.id)||E.lifeBusy?.()){errorLine(form,'此世界正在处理其他 AI 请求，请稍后再试。');return}
+  const initial=field.value;
+  b.disabled=true;submit.disabled=true;b.textContent='正在生成草稿…';errorLine(form,'');
+  try{
+   const pair=aiTryProvider(a,r,'life',false);key=pair.key;ctrl=new AbortController();
+   aiBusy.set(a.id,{ctrl,kind:'emei-journal21',role:r});
+   await E.atomic(a,cur=>{
+    if(!archiveRole(cur,r))throw Error('角色已不存在。');
+    const cfg=E.Life18?.settings?.(cur,r)||{},date=aiDate(),runs=cfg.day===date?Number(cfg.runs)||0:0,lim=Math.max(1,Math.min(100,Number(cfg.dailyLimit)||6));
+    if(runs>=lim)throw Error('今日峨眉生活互动额度已用完。');
+    return {rolePatches:{[r]:{life18:{...cfg,day:date,runs:runs+1,lastOutcome:'孕育手账：正在生成草稿'}}},result:true}
+   });claimed=true;
+   const system='你是中文虚构世界成年男性角色手账的创作助手。以成年男性孕育者自己的第一人称、自然沉稳的口吻写日记，保留男性身份与普通男性外貌，不赋予女性身体特征或女性称谓。内容温和、非性化，不是医疗记录、诊断或现实孕育标准。仅返回60至160字的正文，不输出标题、分析、Markdown或说明。不得杜撰已有剧情、他人姓名或已发生的具体事件。';
+   const stage=month<=3?'早期仅写尚不明确的微小身体感受或期待，不把确凿胎动强加到早期。':month<=5?'从渐次清晰的轻微活动写起。':'可以描写清晰而自然的轻踢、转动和短暂歇息。';
+   const task=kind==='movement'?'以孕肚和胎动为手记重点：写当月孕肚形态与变化、活动的具体感受（如轻触、轻踢、转动、短暂停歇）以及自己当时的自然反应和生活调整；避免泛泛抒情。'+stage+'在这个虚构设定中，可以比通常预期稍频繁、稍明显，但不使用医学数值、频率标准、夸张痛苦或风险推断。':'以成年男性孕育者自己的孕肚变化和胎动体验为中心：写当月腹部轮廓、体态、日常活动时的身体感受，以及胎动出现时的自然反应；衣着、照护和心情作为次要细节。不写婴儿成长或育儿，也不补写已有故事事件。 早期月份尚无明确胎动时，不虚构确定的活动；随孕月变化描写。';
+   const raw=await aiRequest(pair.p,key,system,'故事日期：'+day+'\n所选月份：第 '+month+' 月\n创作任务：'+task,{signal:ctrl.signal,purpose:'life',automatic:false});
+   const value=cleanMd15(raw,1200);
+   if(!value||unsafeLife(value))throw Error('模型未返回适合手账的非露骨正文，请重试。');
+   if(!box.isConnected||ctrl.signal.aborted)return;
+   if(form.elements.day.value!==day||Number(form.elements.month.value)!==month||field.value!==initial){outcome='草稿已生成，表单已变化，未覆盖';errorLine(form,'表单已变化，未覆盖你的输入。请按当前日期和月份重新生成。');return}
+   field.value=value;
+   b.textContent='✧ 重新生成';
+   outcome='完成：孕育手账草稿';
+   errorLine(form,'AI 草稿未保存，可自由修改后保存。');
+  }catch(e){outcome='孕育手账未完成：'+aiErrorMessage(e,key);if(box.isConnected)errorLine(form,aiErrorMessage(e,key))}
+  finally{
+   if(claimed)try{let live=liveArchive(c.archive);if(archiveRole(live,r))await E.atomic(live,cur=>({rolePatches:{[r]:{life18:{...(E.Life18?.settings(cur,r)||{}),lastOutcome:outcome||'草稿未采用'}}},result:true}))}catch{}
+   if(ctrl&&aiBusy.get(a.id)?.ctrl===ctrl)aiBusy.delete(a.id);
+   if(box.isConnected){b.disabled=false;submit.disabled=false;b.textContent=field.value.trim()?'✧ 重新生成':'✧ AI 生成草稿'}
+  }
+ }
+}
 function nb18MemoryEditor(c,n,kind){
- editor(c,kind==='movement'?'记录角色的胎动感受':'记录成长时刻',inputHtml(c,'day','故事日期',nb18StoryDay(c),'date','required')+selectHtml(c,'month','月份',Object.fromEntries(Array.from({length:10},(_,i)=>[String(i+1),'第 '+(i+1)+' 月'])),String(n))+areaHtml(c,'text',kind==='movement'?'身体感受与心情':'角色变化、照护与生活纪念','','这是故事记录，亲手填写…',1200),{onSave:async(fd)=>{if(!validDate(fd.day)||!string(fd.text,1200))throw Error('请填写日期和角色感受。');let m=intOrBlank(fd.month,1,10);if(!m)throw Error('请输入有效月份。');await E.atomic(c.archive,cur=>{let st=E.state(cur,c.role),rows=arr(st.pregMemories18);if(rows.length>=300)throw Error('已达到 300 份纪念记录，请先删除不需要的内容。');return {rolePatches:{[c.role]:{pregMemories18:[...rows,{id:id(),day:fd.day,month:m,kind,text:string(fd.text,1200),createdAt:Date.now()}]}}}});}});
+ const box=editor(c,kind==='movement'?'记录角色的胎动感受':'记录成长时刻',inputHtml(c,'day','故事日期',nb18StoryDay(c),'date','required')+selectHtml(c,'month','月份',Object.fromEntries(Array.from({length:10},(_,i)=>[String(i+1),'第 '+(i+1)+' 月'])),String(n))+areaHtml(c,'text',kind==='movement'?'身体感受与心情':'角色变化、照护与生活纪念','','这是故事记录，亲手填写…',1200)+(c.role==='user'?'':'<div class="em-p-row"><button type="button" class="em-btn" data-nb21-ai>✧ AI 生成草稿</button></div><p class="em-p-note">只发送所选月份、故事日期与创作要求；不读取或发送聊天、剧情记忆及手账正文。每次生成使用一次峨眉生活互动机会，草稿不自动保存。虚构成年男性角色的体验不作为医学参考。</p>'),{onSave:async(fd)=>{if(!validDate(fd.day)||!string(fd.text,1200))throw Error('请填写日期和角色感受。');let m=intOrBlank(fd.month,1,10);if(!m)throw Error('请输入有效月份。');await E.atomic(c.archive,cur=>{let st=E.state(cur,c.role),rows=arr(st.pregMemories18);if(rows.length>=300)throw Error('已达到 300 份纪念记录，请先删除不需要的内容。');return {rolePatches:{[c.role]:{pregMemories18:[...rows,{id:id(),day:fd.day,month:m,kind,text:string(fd.text,1200),createdAt:Date.now()}]}}}});}});
+ nb21BindDraft(c,box,kind);
 }
 function nb18Memory(c){
- let month=E.notebookStatus15?.(c.archive,c.role)?.month||1;
+ let key=(c.archive?.id||'global')+'|'+c.role;
  let x=insertAfterHeader(c,'<section class="em-card em-nb18-memorybook"><div class="em-nb14-heading"><div><small>GROWTH MEMORIES</small><h3>成长纪念册</h3></div><button class="em-btn em-p-primary" type="button" data-nb18-memory-add>＋ 记录</button></div><p class="em-p-note">以孕育者本人为中心，记录每月的身体变化、心情、生活、照护和照片。月卡与手记自动汇入。</p><div data-nb18-memory-list></div></section>');
- x.querySelector('[data-nb18-memory-add]').onclick=()=>nb18MemoryEditor(c,month,'memory');
+ x.querySelector('[data-nb18-memory-add]').onclick=()=>nb18MemoryEditor(c,Math.max(1,Math.min(10,Number(selectedMonth14.get(key))||Number(state(c).pregMonthView14)||(E.notebookStatus15?.(c.archive,c.role)?.month||1))),'memory');
  function paint(){let st=state(c),mem=arr(st.pregMemories18),list=x.querySelector('[data-nb18-memory-list]');list.innerHTML=Array.from({length:10},(_,i)=>i+1).map(n=>{let d=st.pregMonths14?.[n]||{},rows=mem.filter(r=>r.month===n).sort((a,b)=>String(a.day).localeCompare(String(b.day))||a.createdAt-b.createdAt),photos=nb18Photos(d);if(!d.body&&!d.feeling&&!rows.length&&!photos.length)return '';return '<article class="em-nb18-memory-month"><h4>第 '+n+' 月 <small>'+photos.length+' 张纪念照</small></h4>'+(d.body?'<p><b>身体变化</b> · '+esc(c,d.body)+'</p>':'')+(d.feeling?'<p><b>月度感受</b> · '+esc(c,d.feeling)+'</p>':'')+(photos.length?nb18PhotoGrid(c,photos):'')+rows.map(r=>'<div class="em-nb18-memory-row"><small>'+esc(c,r.day)+' · '+(r.kind==='movement'?'胎动感受':'成长时刻')+'</small><p>'+esc(c,r.text)+'</p><button class="em-btn" type="button" data-nb18-memory-remove="'+esc(c,r.id)+'">移除</button></div>').join('')+'</article>'}).join('')||empty(c,'让故事慢慢积累','在月份卡记录身体和心情、添加照片，或亲手写下感受。');
  list.querySelectorAll('[data-nb18-memory-remove]').forEach(b=>b.onclick=guardClick(c,async()=>{if(!confirm('移除这条纪念？月卡不受影响。'))return;await E.atomic(c.archive,cur=>({rolePatches:{[c.role]:{pregMemories18:arr(E.state(cur,c.role).pregMemories18).filter(r=>r.id!==b.dataset.nb18MemoryRemove)}}}));paint()}))
  }
@@ -11077,7 +11243,7 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const clipped=(a,r,s)=>'<button class="qn-avatar" data-qn-actor="'+e(r)+'" aria-label="'+e(roleName(a,r))+'的资料">'+miniAvatar(a,r,'qn-picture')+'</button>';
 function navMarkup(t){return '<nav class="qn-nav">'+[['messages','消息'],['contacts','联系人'],['feed','动态'],['look','外观']].map(([k,n])=>'<button data-qn-tab="'+k+'" class="'+(t===k?'active':'')+'">'+icon(k)+'<span>'+n+'</span></button>').join('')+'</nav>'}
 function returnQn(){if(!native)return;const old=native;native=null;restore(old);if(spaceState)closeSpace();closeSheet();E.go('qingniao',old.viewer)}
-function restore(old){qn17Cancel();delete B.dataset.qn17Font;B.classList.remove('qn13-native');delete B.dataset.qn13Theme;delete B.dataset.qn13View;for(let k of ['--qn-my','--qn-other','--qn-wall','--qn17-chat-font','--qn17-chat-size',...['my','other'].flatMap(k=>['-fill','-glass','-edge','-shadow'].map(s=>'--qn-'+k+s))])B.style.removeProperty(k);if(old.feed){feed106World=old.feed.world;feed106View=old.feed.view;feed106Limit=old.feed.limit;feed107Type=old.feed.type}if($q('chatBack'))$q('chatBack').onclick=v9ChatBack;for(let [id,v] of legacyButtons){let b=$q(id);if(b&&v){b.onclick=v.onclick;b.textContent=v.text}}for(let id of ['emeiBackKunlun','emeiBackSpace']){let b=$q(id);if(b){b.onclick=E.desktop;b.textContent=id==='emeiBackKunlun'?'‹ 峨眉':'峨眉'}}}
+function restore(old){window.emeiMedia?.unmount($q('wallpaperLayer'));qn17Cancel();delete B.dataset.qn17Font;B.classList.remove('qn13-native');delete B.dataset.qn13Theme;delete B.dataset.qn13View;for(let k of ['--qn-my','--qn-other','--qn-wall','--qn17-chat-font','--qn17-chat-size',...['my','other'].flatMap(k=>['-fill','-glass','-edge','-shadow'].map(s=>'--qn-'+k+s))])B.style.removeProperty(k);if(old.feed){feed106World=old.feed.world;feed106View=old.feed.view;feed106Limit=old.feed.limit;feed107Type=old.feed.type}if($q('chatBack'))$q('chatBack').onclick=v9ChatBack;for(let [id,v] of legacyButtons){let b=$q(id);if(b&&v){b.onclick=v.onclick;b.textContent=v.text}}for(let id of ['emeiBackKunlun','emeiBackSpace']){let b=$q(id);if(b){b.onclick=E.desktop;b.textContent=id==='emeiBackKunlun'?'‹ 峨眉':'峨眉'}}}
 const prevSpaceBack=typeof closeSpace==='function'?closeSpace:null;
 /* Qingniao 1.6 • native feed layout; no separate social data store. */
 const qn17PageSize=16,qn17ViewState=new Map();
@@ -11159,7 +11325,8 @@ function qn17Render(){
  qn17Restore(host,anchor,serial);
 }
 
-function sync(){if(!native)return;let a=current();if(!a){returnQn();return}const theme=native.theme,view=spaceState?'space':native.target==='feed'?'feed':'chat';B.classList.add('qn13-native');B.dataset.qn13Theme=theme;B.dataset.qn13View=view;let o=settings(a,native.viewer),d=defaults[theme]||defaults.shan;B.style.setProperty('--qn-my',color(o.my,d[0]));B.style.setProperty('--qn-other',color(o.other,d[1]));qn18Vars(B,'my',color(o.my,d[0]),o.myOpacity);qn18Vars(B,'other',color(o.other,d[1]),o.otherOpacity);let qn17Font=null;try{qn17Font=E.Custom17?.font?.(a,native.viewer)}catch(_){}let fam=qn17Font?.family;if(qn17Font&&['system','serif','rounded'].includes(fam)&&qn17Font.size>=13&&qn17Font.size<=24){B.dataset.qn17Font='1';B.style.setProperty('--qn17-chat-font',fam==='serif'?'Georgia, Songti SC, serif':fam==='rounded'?'ui-rounded, system-ui, sans-serif':'system-ui, sans-serif');B.style.setProperty('--qn17-chat-size',qn17Font.size+'px')}else{delete B.dataset.qn17Font;B.style.removeProperty('--qn17-chat-font');B.style.removeProperty('--qn17-chat-size')};B.style.setProperty('--qn-wall',image(o.wall)?'url("'+image(o.wall)+'")':'none');for(let id of ['emeiBackKunlun','emeiBackSpace']){let b=$q(id);if(b){b.onclick=returnQn;b.textContent='‹ 青鸟'}}
+function sync(){if(!native)return;let a=current();if(!a){returnQn();return}const theme=native.theme,view=spaceState?'space':native.target==='feed'?'feed':'chat';B.classList.add('qn13-native');B.dataset.qn13Theme=theme;B.dataset.qn13View=view;let o=settings(a,native.viewer),d=defaults[theme]||defaults.shan;B.style.setProperty('--qn-my',color(o.my,d[0]));B.style.setProperty('--qn-other',color(o.other,d[1]));qn18Vars(B,'my',color(o.my,d[0]),o.myOpacity);qn18Vars(B,'other',color(o.other,d[1]),o.otherOpacity);let qn17Font=null;try{qn17Font=E.Custom17?.font?.(a,native.viewer)}catch(_){}let fam=qn17Font?.family;if(qn17Font&&['system','serif','rounded'].includes(fam)&&qn17Font.size>=13&&qn17Font.size<=24){B.dataset.qn17Font='1';B.style.setProperty('--qn17-chat-font',fam==='serif'?'Georgia, Songti SC, serif':fam==='rounded'?'ui-rounded, system-ui, sans-serif':'system-ui, sans-serif');B.style.setProperty('--qn17-chat-size',qn17Font.size+'px')}else{delete B.dataset.qn17Font;B.style.removeProperty('--qn17-chat-font');B.style.removeProperty('--qn17-chat-size')};B.style.setProperty('--qn-wall',image(o.wall)?'url("'+image(o.wall)+'")':'none');
+ const wallHost=$q('wallpaperLayer');if(view==='chat'){window.emeiMedia?.mount(wallHost,{kind:'chat',archiveId:a.id,roleId:native.viewer,theme,hasStatic:!!image(o.wall)})}else window.emeiMedia?.unmount(wallHost);for(let id of ['emeiBackKunlun','emeiBackSpace']){let b=$q(id);if(b){b.onclick=returnQn;b.textContent='‹ 青鸟'}}
  if(spaceState){let back=$q('spaceBack');if(back)back.onclick=()=>{if(native?.target==='feed'){prevSpaceBack();sync()}else returnQn()}}
  else if(view==='chat'){let back=$q('chatBack');if(back)back.onclick=returnQn;let wall=$q('chatWallpaperBtn');if(wall){wall.textContent='青鸟壁纸与气泡';wall.onclick=()=>{tabs.set(native.aid+'|'+native.viewer,'look');returnQn()}}let profiles=$q('chatProfilesBtn');if(profiles)profiles.textContent='昆仑共享头像与原始气泡';let reader=$q('readerSettingsBtn');if(reader)reader.textContent='昆仑全局阅读设置'}
  else if(view==='feed'){let head=document.querySelector('.feed106-hero');qn17PaintHero(head,a)}
@@ -11226,6 +11393,12 @@ E.register('qingniao',ctx=>{
  const qn18Preview=()=>{if(!qn18Look)return;let c=colors(),p=opacities();for(let k of ['my','other']){let hex=color(c[k],d[k==='my'?0:1]),n=p[k+'Opacity'];qn18Look.style.setProperty('--qn-prev-'+k,hex);qn18Vars(qn18Look,k,hex,n,'--qn-prev-');let out=el.querySelector('[data-qn-opacity-value="'+k+'"]');if(out)out.value=qn18Opacity(n)+'%'}};
  for(let input of el.querySelectorAll('[data-qn-opacity],[data-qn-color]'))input.addEventListener('input',qn18Preview);
  qn18Preview();
+ if(t==='look'){
+ const qn21Media=document.createElement('section');qn21Media.className='em-card qn21-video-entry';
+ qn21Media.innerHTML='<h3>动态聊天背景 · Live2D</h3><p>上传 H.264 MP4，在聊天气泡背后静音、内联循环播放。原静态壁纸和气泡设置不会被覆盖；可随时切回静态。</p><button class="em-btn primary" type="button" data-qn21-video>管理动态背景</button>';
+ const target=el.querySelector('.qn-form');if(target)target.after(qn21Media);else el.append(qn21Media);
+ qn21Media.querySelector('[data-qn21-video]').onclick=()=>window.emeiMedia?.openSettings('chat',{archiveId:a.id,roleId:r,theme,roleName:name,staticWallpaper:image(settings(a,r).wall)});
+ }
  let field=el.querySelector('[data-qn-wall]');if(field)field.onchange=async()=>{try{await save({...colors(),...opacities(),wall:await loadPic(field.files[0])})}catch(err){alert(err.message)}};
  let saver=el.querySelector('[data-qn-save]');if(saver)saver.onclick=()=>save({...colors(),...opacities()});
  let reset=el.querySelector('[data-qn-reset]');if(reset)reset.onclick=()=>save({},true);
@@ -12701,7 +12874,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 /* RELEASE-V18: explicit, cache-busted, same-origin refresh, never wipes storage. */
 (()=>{
- const current="2.0",product="峨眉"; let latest=null,busy=false,last=0,info='点击检查最新版本。';
+ const current="2.1",product="峨眉"; let latest=null,busy=false,last=0,info='点击检查最新版本。';
  const parts=v=>String(v).replace(/^v/i,'').split('.').map(Number),newer=(a,b)=>{let x=parts(a),y=parts(b);for(let i=0;i<Math.max(x.length,y.length);i++){let d=(x[i]||0)-(y[i]||0);if(d)return d>0;}return false};
  function paint(){document.querySelectorAll('[data-release18-status]').forEach(e=>e.textContent=info);document.querySelectorAll('[data-release18-refresh]').forEach(e=>{e.hidden=!latest;e.disabled=busy});let n=document.getElementById('release18Badge');if(n){n.hidden=!latest;n.textContent=latest?'新版本 V'+latest+' · 查看更新':'';}}
  async function check(force=false){if(busy||(!force&&Date.now()-last<180000))return;busy=true;last=Date.now();info='正在检查版本…';paint();try{const url=new URL('./release.json',location.href);url.searchParams.set('_',Date.now());let r=await fetch(url,{cache:'no-store',credentials:'same-origin'});if(!r.ok)throw Error('版本文件暂不可用');let data=await r.json();if(data.product!==product||!/^\d+(\.\d+){1,3}$/.test(data.version))throw Error('版本信息无法确认');latest=newer(data.version,current)?data.version:null;info=latest?`已发现 V${latest}，可安全更新。`:`当前 V${current} 已是最新版本。`;}catch{info='暂时无法确认最新版本，请稍后再试。';}finally{busy=false;paint();}}
@@ -13017,7 +13190,7 @@ function fxStart(layer,container,config,preview){
    }
   }
  }
- function visible(){return !document.hidden&&!reduce.matches&&container.isConnected&&!container.closest('[hidden]')&&(preview||!document.querySelector('#emeiShell')?.hidden)}
+ function visible(){return !document.hidden&&!reduce.matches&&container.isConnected&&!container.closest('[hidden]')&&(preview||!document.querySelector('#emeiShell')?.hidden||container.id==='wallpaperLayer'&&document.body.classList.contains('qn13-native')&&document.body.dataset.qn13View==='chat')}
  function tick(now){frame=0;if(stopped||!visible()){cv.hidden=reduce.matches;return}cv.hidden=false;if(!last||now-last>=31){let delta=last?Math.min(.075,(now-last)/1e3):0;last=now;t+=delta*f.speed/100;paint()}frame=requestAnimationFrame(tick)}
  function resume(){if(stopped)return;if(frame)cancelAnimationFrame(frame);frame=0;last=0;cv.hidden=reduce.matches;if(visible()){paint();frame=requestAnimationFrame(tick)}}
  let resize=typeof ResizeObserver==='function'?new ResizeObserver(()=>{if(visible())paint()}):null;resize?.observe(container);
@@ -13026,7 +13199,7 @@ function fxStart(layer,container,config,preview){
 }
 function fxMarkup(){return '<section class="em20-fx"><header><div><small>ATMOSPHERE · 氛围工坊</small><h3>氛围特效库</h3><p>实时叠加，不改动原画或视频，不消耗 API。</p></div><label class="em20-fx-toggle"><input type="checkbox" data-fx-enable> 启用</label></header><p class="em20-fx-label">一键氛围</p><div class="em20-fx-presets">'+fxPresets.map(p=>'<button type="button" data-fx-preset="'+p[0]+'">'+p[1]+'</button>').join('')+'</div>'+fxGroups.map(([name,items])=>'<details open><summary>'+name+'</summary><div class="em20-fx-grid">'+items.map(([id,title,desc])=>'<label><input type="checkbox" data-fx="'+id+'"><span><b>'+title+'</b><small>'+desc+'</small></span></label>').join('')+'</div></details>').join('')+'<p class="em20-fx-label">细节调整</p>'+[['density','密度',10,100],['speed','速度',20,150],['brightness','亮度',10,100]].map(([id,n,min,max])=>'<label class="em20-fx-slider"><span>'+n+' <output data-fx-out="'+id+'"></output></span><input data-fx-range="'+id+'" type="range" min="'+min+'" max="'+max+'"></label>').join('')+'<p>光源 / 水纹位置可点击上方效果预览调整。最多同时开启 6 种；不适合室内的天气可自行关闭。</p><div class="em20-fx-save"><button type="button" class="em-btn" data-fx-save>保存氛围</button><button type="button" class="em-btn secondary" data-fx-reset>清空特效</button></div><p data-fx-message aria-live="polite"></p></section>'}
 
-const normalize=(kind,s={})=>({kind:kind==='call'?'call':'desktop',archiveId:String(s.archiveId||''),roleId:String(s.roleId||(s.archiveId?'assistant':'user')),theme:themeNames[s.theme]?s.theme:E.theme()||'shan'});
+const normalize=(kind,s={})=>({kind:kind==='call'?'call':kind==='chat'?'chat':'desktop',archiveId:String(s.archiveId||''),roleId:String(s.roleId||(s.archiveId?'assistant':'user')),theme:themeNames[s.theme]?s.theme:E.theme()||'shan'});
 const keyOf=s=>JSON.stringify([s.kind,s.archiveId,s.roleId,s.theme]);
 function database(){
  return new Promise((ok,no)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'key'})};req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error||Error('本地背景库暂不可用'));req.onblocked=()=>no(Error('请关闭其他峨眉页面后重试'));});
@@ -13048,8 +13221,10 @@ async function reset(scope){
 }
 function safeVideo(file){
  if(!file?.size||file.size>maxVideo)throw Error('请选择 48 MB 以内的 MP4 视频。');
- const valid=(file.type==='video/mp4'||file.type==='video/quicktime'||(!file.type&&/\.(mp4|mov)$/i.test(file.name||'')));
+ const valid=(file.type==='video/mp4'||file.type==='video/quicktime'||(['','application/octet-stream','application/mp4'].includes(file.type)&&/\.(mp4|mov)$/i.test(file.name||'')));
  if(!valid)throw Error('请选择 MP4 或兼容的 MOV 视频。建议 H.264 编码。');
+ if(file.type==='video/mp4'||file.type==='video/quicktime')return file;
+ return new Blob([file],{type:/\.mov$/i.test(file.name||'')?'video/quicktime':'video/mp4'});
 }
 function safeImage(file){
  if(!file?.size||file.size>maxPhoto||!/^image\/(jpeg|png|webp|gif)$/i.test(file.type))throw Error('请选择 12 MB 以内的 JPG、PNG 或 WebP 图片。');
@@ -13064,15 +13239,26 @@ async function photoBlob(file){
  }finally{URL.revokeObjectURL(u)}
 }
 async function videoPoster(file){
- safeVideo(file);let u=URL.createObjectURL(file),v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.src=u;
+ const playable=safeVideo(file),u=URL.createObjectURL(playable),v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.volume=0;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='auto';v.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:.01;pointer-events:none;z-index:-1';v.setAttribute('aria-hidden','true');document.body.append(v);
  try{
-  await new Promise((ok,no)=>{let t=setTimeout(()=>no(Error('设备无法解码此视频。请使用 H.264 MP4。')),12000);
-    v.onloadeddata=()=>{clearTimeout(t);ok()};v.onerror=()=>{clearTimeout(t);no(Error('设备无法解码此视频。请使用 H.264 MP4。'))};
-    if(v.readyState>=2){clearTimeout(t);ok()}});
-  if(!v.videoWidth||!v.videoHeight||!Number.isFinite(v.duration)||v.duration<=0)throw Error('这不是可播放的视频。');
-  if(v.duration>180)throw Error('背景视频请控制在 3 分钟以内。');
-  return await canvasBlob(scaledCanvas(v,v.videoWidth,v.videoHeight));
- }finally{v.pause();v.removeAttribute('src');v.load();URL.revokeObjectURL(u)}
+ let meta=false,decoded=false;
+ await new Promise((ok,no)=>{
+  let settled=false,timer=0;
+  function finish(err){if(settled)return;settled=true;clearTimeout(timer);v.onloadedmetadata=v.onloadeddata=v.oncanplay=v.onseeked=v.onerror=null;err?no(err):ok()}
+  function metadata(){if(!v.videoWidth||!v.videoHeight||!Number.isFinite(v.duration)||v.duration<=0)return;
+   if(v.duration>180)return finish(Error('背景视频请控制在 3 分钟以内。'));meta=true;
+  }
+  function frame(){metadata();if(meta&&v.readyState>=2){decoded=true;finish()}}
+  v.onloadedmetadata=()=>{metadata();if(v.readyState>=2)frame();else try{v.play()?.catch(()=>{})}catch(_){}};
+  v.onloadeddata=v.oncanplay=v.onseeked=frame;
+  v.onerror=()=>finish(Error('设备无法解码此视频。请使用 H.264 MP4（推荐兼容编码）。'));
+  timer=setTimeout(()=>{metadata();if(meta)finish();else finish(Error('设备无法解码此视频。请使用 H.264 MP4（推荐兼容编码）。'))},12000);
+  v.src=u;v.load();if(v.readyState>=2)frame();
+ });
+ if(!meta||!v.videoWidth||!v.videoHeight)throw Error('这不是可播放的视频。');
+ if(!decoded)return null;
+ try{return await canvasBlob(scaledCanvas(v,v.videoWidth,v.videoHeight))}catch{return null}
+ }finally{v.pause();v.removeAttribute('src');try{v.load()}catch(_){}v.remove();URL.revokeObjectURL(u)}
 }
 function release(m){
  if(!m)return;
@@ -13086,18 +13272,18 @@ function unmount(container){
  requests.delete(container);let m=mounts.get(container);if(m){release(m);mounts.delete(container)}
  container.classList.remove('em19-media-host');
 }
-function canPlay(m){return !document.hidden&&!reduce.matches&&m.container.isConnected&&(!m.scope.kind||m.scope.kind!=='desktop'||!document.querySelector('#emeiHome')?.hidden)&&!m.container.closest('[hidden]')}
+function canPlay(m){return !document.hidden&&!reduce.matches&&m.container.isConnected&&(!m.scope.kind||m.scope.kind!=='desktop'||!document.querySelector('#emeiHome')?.hidden)&&(m.scope.kind!=='chat'||document.body.classList.contains('qn13-native')&&document.body.dataset.qn13View==='chat')&&!m.container.closest('[hidden]')}
 function reconcile(){
  for(const [host,m] of mounts){if(!host.isConnected){unmount(host);continue}if(!m.video)continue;if(canPlay(m)){
   m.video.hidden=false;m.video.play().catch(()=>{m.video.hidden=true})
  }else{m.video.pause();if(reduce.matches)m.video.hidden=true}
  }
 }
-function makeLayer(container,record,scope,isPreview=false,forceMotion=false){
+function makeLayer(container,record,scope,isPreview=false,forceMotion=false,hasStatic=false){
  let layer=document.createElement('div');layer.className='em19-media-layer';layer.setAttribute('aria-hidden','true');
- const m={container,record,scope,layer,urls:[],video:null};
+ const m={container,record,scope,layer,urls:[],video:null,hasStatic};
  const url=b=>{const u=URL.createObjectURL(b);m.urls.push(u);return u};
- const fallback=record.mode==='default'?null:record.mode==='image'?record.image:record.image||record.poster;
+ const fallback=record.mode==='default'?null:record.mode==='image'?record.image:record.image||(scope.kind==='chat'&&hasStatic?null:record.poster);
  if(fallback){let img=document.createElement('img');img.alt='';img.src=url(fallback);img.className='em19-media-still';layer.append(img)}
  if(record.mode==='video'&&record.video instanceof Blob){
   let v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.disablePictureInPicture=true;v.preload='metadata';v.draggable=false;v.src=url(record.video);if(record.poster)v.poster=url(record.poster);
@@ -13114,12 +13300,12 @@ function makeLayer(container,record,scope,isPreview=false,forceMotion=false){
 async function mount(container,options={}){
  if(!container||!(container instanceof HTMLElement))return false;
  const scope=normalize(options.kind,options),key=keyOf(scope),old=mounts.get(container);
- if(old?.record?.key===key&&!options.force){reconcile();return true}
+ if(old?.record?.key===key&&old.hasStatic===!!options.hasStatic&&!options.force){reconcile();return true}
  unmount(container);let token={};requests.set(container,token);
  try{
   const r=await get(scope);if(!container.isConnected||requests.get(container)!==token)return false;
   if((r.mode==='default'||(r.mode==='image'&&!r.image)||(r.mode==='video'&&!r.video))&&!hasFx(r))return false;
-  let m=makeLayer(container,r,scope);mounts.set(container,m);return true;
+  let m=makeLayer(container,r,scope,false,false,!!options.hasStatic);mounts.set(container,m);return true;
  }catch(_){return false}
 }
 function refreshDesktop(scope){
@@ -13129,7 +13315,7 @@ function refreshDesktop(scope){
 }
 function hideDesktop(){unmount(document.querySelector('#emeiShell .em-phone'))}
 function refreshScope(scope){
- let k=keyOf(scope);for(const [host,m] of mounts)if(keyOf(m.scope)===k)mount(host,{...scope,force:true});
+ let k=keyOf(scope);for(const [host,m] of mounts)if(keyOf(m.scope)===k)mount(host,{...scope,hasStatic:m.hasStatic,force:true});
  if(scope.kind==='desktop'&&desktopScope&&keyOf(desktopScope)===k){let home=document.querySelector('#emeiHome');if(home&&!home.hidden)refreshDesktop(scope)}
 }
 const exportOne=(file,name)=>{if(!file)return;let u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)};
@@ -13137,28 +13323,37 @@ function clearPreview(p){if(p._media){release(p._media);p._media=null}p.classLis
 function closeSettings(){if(!overlay)return;let box=overlay.querySelector('.em19-preview');clearPreview(box);overlay.remove();overlay=null;reconcile()}
 function openSettings(kind,opts={}){
  closeSettings();const scope=normalize(kind,opts),shell=document.querySelector('#emeiShell');if(!shell)return;
- const title=scope.kind==='call'?'来电背景':'桌面动态壁纸',name=opts.roleName||'当前人物';
+ const title=scope.kind==='call'?'来电背景':scope.kind==='chat'?'青鸟动态聊天背景':'桌面动态壁纸',name=opts.roleName||'当前人物';
  let dialog=document.createElement('div');dialog.className='em19-dialog';dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-label',title);
  dialog.innerHTML='<article class="em19-card"><header><div><small>LOCAL · PRIVATE MEDIA</small><h2>'+title+'</h2><p>'+esc(themeNames[scope.theme])+' · '+esc(name)+'</p></div><button class="em-btn em19-close" type="button" aria-label="关闭">×</button></header><div class="em19-preview"><span class="em19-preview-caption">效果预览</span></div><p class="em19-status" role="status">读取本地媒体…</p><div class="em19-mode"><label>使用背景<select class="em-field" data-mode><option value="default">主题默认 / 原壁纸</option><option value="image">该人物独立图片</option><option value="video">动态视频（静音循环）</option></select></label></div><div class="em19-control"><label>上传动态视频<input type="file" accept="video/mp4,video/quicktime,.mp4,.mov" data-video></label><small>H.264 MP4 推荐 · 48 MB 以内 · 3 分钟以内</small><div><button type="button" class="em-btn" data-export-video>导出原视频</button><button type="button" class="em-btn" data-remove-video>删除视频</button></div></div><div class="em19-control"><label>上传静态图 / 视频备用图<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-image></label><small>JPG / PNG / WebP · 12 MB 以内 · 不覆盖原主题壁纸</small><div><button type="button" class="em-btn" data-export-image>导出备用图</button><button type="button" class="em-btn" data-remove-image>删除备用图</button></div></div><p class="em19-help">视频仅保存在本机。切换应用、后台或开启减少动态效果时停止播放；不支持自动播放时显示备用图或首帧。不同世界、人物、主题互不影响。普通档案备份不会打包大型背景视频，请另行导出原视频留存。</p><button class="em-btn em19-reset" type="button" data-reset>恢复该人物该主题的默认背景</button></article>';
  shell.append(dialog);overlay=dialog;
  const q=x=>dialog.querySelector(x),report=t=>{if(dialog.isConnected)q('.em19-status').textContent=t};let current=empty(scope),busy=false,fxDraft=fxNorm(null);
+ const staticChat=scope.kind==='chat'&&typeof opts.staticWallpaper==='string'&&opts.staticWallpaper.length<3500000&&/^data:image\/(?:png|jpeg|webp);base64,[a-zA-Z0-9+/=]+$/.test(opts.staticWallpaper);
+ if(scope.kind==='chat'){
+ if(staticChat)q('.em19-preview').style.backgroundImage='url("'+opts.staticWallpaper+'")';
+ q('[data-video]').accept='video/mp4,.mp4';
+ q('[data-video]').closest('.em19-control').querySelector('small').textContent='H.264 MP4 · 48 MB 以内 · 3 分钟以内';
+ q('.em19-help').textContent='视频只保存在本机，静音内联循环。原青鸟静态壁纸和气泡不会被覆盖；切换应用、进入后台或开启减少动态效果时停止播放。不支持自动播放时显示备用图、原壁纸或首帧。不同世界、人物、主题互不影响。普通档案备份不包含大型视频，请另行导出原视频留存。';
+ }
  const fxPanel=document.createElement('div');fxPanel.innerHTML=fxMarkup();q('.em19-status').after(fxPanel.firstElementChild);const shortcuts=document.createElement('div');shortcuts.className='em20-fx-shortcuts';shortcuts.innerHTML='<button type="button" class="em-btn secondary" data-fx-jump>氛围特效</button><button type="button" class="em-btn secondary" data-wall-jump>上传壁纸</button>';q('.em19-status').after(shortcuts);q('[data-fx-jump]').onclick=()=>q('.em20-fx').scrollIntoView({block:'start'});q('[data-wall-jump]').onclick=()=>q('.em19-mode').scrollIntoView({block:'start'});
  function draw(r){
   if(!dialog.isConnected)return;current=r;
-  let box=q('.em19-preview');clearPreview(box);if(hasFx(r)||r.mode!=='default'&&((r.mode==='image'&&r.image)||(r.mode==='video'&&r.video)))box._media=makeLayer(box,r,scope,true);
+  let box=q('.em19-preview');clearPreview(box);if(hasFx(r)||r.mode!=='default'&&((r.mode==='image'&&r.image)||(r.mode==='video'&&r.video)))box._media=makeLayer(box,r,scope,true,false,!!staticChat);
  fxDraft=fxNorm(r.fx);drawFxInputs();
   q('[data-mode]').value=r.mode;
   q('[data-mode] option[value="video"]').disabled=!r.video;q('[data-mode] option[value="image"]').disabled=!r.image;
   q('[data-export-video]').disabled=q('[data-remove-video]').disabled=!r.video;
   q('[data-export-image]').disabled=q('[data-remove-image]').disabled=!r.image;
-  report((r.mode==='default'?'正在使用默认背景':r.mode==='video'?'已使用动态视频':'已使用独立静态图')+(r.video?' · 视频 '+fmt(r.video.size):'')+(r.image?' · 已有备用图':''));
+  report((r.mode==='default'?'正在使用默认背景':r.mode==='video'?'已使用动态视频':'已使用独立静态图')+(r.video?' · 视频 '+fmt(r.video.size):'')+(r.image?' · 已有备用图':'')+(r.mode==='video'&&r.video&&!r.poster?' · 未生成首帧，若设备限制播放则显示原壁纸或备用图':''));
+ const previewVideo=box._media?.video;
+ if(previewVideo){const failed=()=>{if(dialog.isConnected&&box._media?.video===previewVideo&&!reduce.matches&&!document.hidden)report('视频已保存在本机，但当前设备未能播放，正在显示备用背景。建议 H.264 MP4 兼容编码。')};previewVideo.addEventListener('error',failed,{once:true});setTimeout(()=>{if(previewVideo.hidden)failed()},900)}
  }
  async function operation(fn){
   if(busy)return;busy=true;dialog.setAttribute('aria-busy','true');report('正在保存，请稍候…');
   try{draw(await fn())}catch(e){report(e.message||'保存失败，请重试')}finally{busy=false;dialog.removeAttribute('aria-busy')}
  }
  q('.em19-close').onclick=closeSettings;dialog.onclick=e=>{if(e.target===dialog)closeSettings()};
- q('[data-video]').onchange=e=>{let file=e.target.files[0];e.target.value='';if(!file)return;operation(async()=>{let poster=await videoPoster(file);return put(scope,{video:file,poster,videoName:file.name,mode:'video'})})};
+ q('[data-video]').onchange=e=>{let file=e.target.files[0];e.target.value='';if(!file)return;operation(async()=>{if(scope.kind==='chat'&&!(file.type==='video/mp4'||['','application/octet-stream','application/mp4'].includes(file.type)&&/\.mp4$/i.test(file.name||'')))throw Error('青鸟动态背景请选择 H.264 MP4 视频。');let video=safeVideo(file),poster=await videoPoster(video);return put(scope,{video,poster,videoName:file.name,mode:'video'})})};
  q('[data-image]').onchange=e=>{let file=e.target.files[0];e.target.value='';if(!file)return;operation(async()=>put(scope,{image:await photoBlob(file),imageName:file.name,mode:current.mode==='video'?'video':'image'}))};
  q('[data-mode]').onchange=e=>operation(()=>put(scope,{mode:e.target.value}));
  q('[data-remove-video]').onclick=()=>operation(()=>put(scope,{video:null,poster:null,videoName:'',mode:current.mode==='video'?(current.image?'image':'default'):current.mode}));
@@ -13175,7 +13370,7 @@ function openSettings(kind,opts={}){
   dialog.querySelectorAll('[data-fx-preset]').forEach(e=>{let p=fxPresets.find(p=>p[0]===e.dataset.fxPreset);e.setAttribute('aria-pressed',String(p[2].length===fxDraft.selected.length&&p[2].every(x=>fxDraft.selected.includes(x))))});
  }
  function previewFx(){
-  drawFxInputs();let box=q('.em19-preview');if(!box._media)box._media=makeLayer(box,{...current,fx:null},scope,true);
+  drawFxInputs();let box=q('.em19-preview');if(!box._media)box._media=makeLayer(box,{...current,fx:null},scope,true,false,!!staticChat);
   box._media.fx?.stop();box._media.fx=fxStart(box._media.layer,box,fxDraft,true);fm('预览中，点「保存氛围」应用。');
  }
  dialog.querySelectorAll('[data-fx]').forEach(e=>e.onchange=()=>{let k=e.dataset.fx;if(e.checked){if(fxDraft.selected.length>=6){e.checked=false;fm('最多叠加 6 种特效。');return}fxDraft.selected.push(k);fxDraft.enabled=true}else fxDraft.selected=fxDraft.selected.filter(x=>x!==k);previewFx()});
@@ -13522,6 +13717,186 @@ document.addEventListener('pointerdown',armAudio,{once:true,passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'){hideOverlay();stopRing()}else setTimeout(()=>poll().catch(()=>{}),100)});
 setInterval(()=>{if(ringing==='preview'&&scope().app!=='phone')stopRing();poll().catch(()=>{})},1200)
 })();
+
+/* V2.1 / 10.22 shared mobile composer, independent of archive data.
+   The old methods own every action and all persistence. This layer owns only
+   the presentation, keyboard reserve, and fresh-entry scroll policy. */
+let compose21RenderedKey=null,compose21RequestedKey=null,compose21RenderDepth=0;
+let compose21ManualKey='',compose21DismissKey='',compose21MeasureFrame=0,compose21BottomFrame=0,compose21Epoch=0,compose21NoPinUntil=0;
+let compose21ObservedDock=null,compose21Observer=null,compose21KeyboardPin=null,compose21Deferred=false;
+let compose21LastReserve=0,compose21LastGap=0,compose21VvFrame=0;
+function compose21Key(a=active()){return a?scroll19Key(a):''}
+function compose21RequestEntry(a){if(a){compose21RequestedKey=compose21Key(a);compose21NoPinUntil=0}}
+function compose21TakeEntry(a,key=compose21Key(a)){
+ let fresh=compose21RequestedKey===key||compose21RenderedKey!==key;
+ if(compose21RequestedKey===key)compose21RequestedKey=null;
+ return fresh;
+}
+function compose21Visible(){
+ let dock=$('aiDock'),app=$('app');return !!(dock&&app&&tab==='chat'&&active()&&!dock.hidden&&!spaceState&&!document.body.classList.contains('immersive')&&!document.body.classList.contains('emei-mode')&&dock.getClientRects().length);
+}
+function compose21ScrollHeight(){let e=document.scrollingElement||document.documentElement;return Math.max(e.scrollHeight,document.documentElement.scrollHeight,document.body.scrollHeight)}
+function compose21NearBottom(){return compose21ScrollHeight()-window.innerHeight-window.scrollY<90}
+function compose21UserScroll(){
+ compose21Epoch++;compose21NoPinUntil=performance.now()+500;compose21KeyboardPin=null;if(compose21BottomFrame){cancelAnimationFrame(compose21BottomFrame);compose21BottomFrame=0}
+}
+window.addEventListener('wheel',compose21UserScroll,{passive:true});
+window.addEventListener('touchmove',e=>{if(!e.target?.closest?.('#aiDock'))compose21UserScroll()},{passive:true});
+window.addEventListener('keydown',e=>{if(['PageUp','PageDown','Home','End','ArrowUp','ArrowDown',' '].includes(e.key)&&!e.target?.closest?.('textarea,input,select,[contenteditable]'))compose21UserScroll()});
+function compose21ScheduleBottom(){
+ if(compose21BottomFrame||compose21RenderDepth||performance.now()<compose21NoPinUntil||!compose21Visible())return;
+ let key=compose21Key(),epoch=compose21Epoch;
+ compose21BottomFrame=requestAnimationFrame(()=>{compose21BottomFrame=0;if(!compose21Visible()||compose21Key()!==key||compose21Epoch!==epoch||performance.now()<compose21NoPinUntil)return;
+  // Same virtualization as the original quick-bottom control, without
+  // rebuilding the chat or resetting the scroll anchor on ordinary changes.
+  let v=scroll19View;if(v&&v.key===key&&v.total>0)scroll19Ensure(v,v.total-1);
+  window.scrollTo(0,compose21ScrollHeight());scroll19Schedule();
+ })
+}
+function compose21ViewportGap(){
+ let vv=window.visualViewport;if(!vv||Math.abs((vv.scale||1)-1)>.08)return 0;
+ // Safari keeps the layout viewport while its visual viewport shrinks or pans
+ // for the keyboard. Android may resize the layout viewport instead; that is
+ // already reflected by fixed bottom:0, hence the computed gap remains zero.
+ let layout=Math.max(document.documentElement.clientHeight||0,window.innerHeight||0);
+ let gap=Math.round(layout-(vv.height+(vv.offsetTop||0)));
+ return gap>3?gap:0;
+}
+function compose21Layout(pin=false){
+ let dock=$('aiDock'),root=document.documentElement,visible=compose21Visible();
+ if(!visible){if(compose21LastReserve||compose21LastGap){root.style.removeProperty('--compose21-reserve');root.style.removeProperty('--compose21-vv-bottom');compose21LastReserve=0;compose21LastGap=0}document.body.classList.remove('compose21-keyboard');return}
+ let gap=compose21ViewportGap(),keyboard=gap>60;
+ if(compose21LastGap!==gap){root.style.setProperty('--compose21-vv-bottom',gap+'px');compose21LastGap=gap}
+ document.body.classList.toggle('compose21-keyboard',keyboard);
+ let height=Math.ceil(dock.getBoundingClientRect().height),reserve=height+gap+14;
+ if(reserve!==compose21LastReserve){root.style.setProperty('--compose21-reserve',reserve+'px');compose21LastReserve=reserve}
+ if(pin&&!compose21RenderDepth)compose21ScheduleBottom();
+}
+function compose21Grow(field){
+ if(!field?.isConnected)return;
+ let viewport=window.visualViewport?.height||window.innerHeight;
+ let cap=Math.max(54,Math.floor(viewport*.46));
+ // Measure from zero, not from the previous height: this also shrinks after
+ // deleting multiline text, and resets to one line after a successful send.
+ let oldScroll=field.scrollTop;field.style.maxHeight=cap+'px';field.style.height='0px';
+ let need=field.scrollHeight+2,next=Math.min(cap,Math.max(44,need));
+ field.style.height=next+'px';field.style.overflowY=need>cap+1?'auto':'hidden';
+ if(need>cap+1&&oldScroll>0)field.scrollTop=oldScroll;
+}
+function compose21Observe(){
+ let dock=$('aiDock');if(!dock||compose21ObservedDock===dock||typeof ResizeObserver!=='function')return;
+ compose21Observer?.disconnect();compose21ObservedDock=dock;
+ compose21Observer=new ResizeObserver(()=>{if(compose21MeasureFrame)return;let pin=!compose21RenderDepth&&compose21NearBottom(),epoch=compose21Epoch;compose21MeasureFrame=requestAnimationFrame(()=>{compose21MeasureFrame=0;compose21Layout(pin&&epoch===compose21Epoch)})});
+ compose21Observer.observe(dock);
+}
+function compose21ViewportChange(){
+ if(compose21VvFrame)return;
+ let anchor=compose21KeyboardPin,epoch=compose21Epoch,pin=compose21NearBottom()||!!(anchor&&anchor.key===compose21Key()&&anchor.epoch===epoch&&performance.now()<anchor.until);
+ compose21VvFrame=requestAnimationFrame(()=>{compose21VvFrame=0;if(compose21Visible()){compose21Grow($('aiText'));compose21Layout(pin&&epoch===compose21Epoch)}else compose21Layout(false)});
+}
+window.addEventListener('resize',compose21ViewportChange,{passive:true});
+window.visualViewport?.addEventListener('resize',compose21ViewportChange,{passive:true});
+window.visualViewport?.addEventListener('scroll',compose21ViewportChange,{passive:true});
+function compose21Refresh(pin=compose21NearBottom()){
+ let dock=$('aiDock'),field=$('aiText');if(!dock||!field||!field.isConnected||!compose21Visible()){compose21Layout(false);return}
+ let key=compose21Key(),toolbar=dock.querySelector('.compose21-toolbar'),status=dock.querySelector('.compose21-status'),toggle=$('compose21ToolsToggle'),send=$('aiSend');
+ let focus=document.activeElement===field,hasText=!!field.value.trim(),dismissed=compose21DismissKey===key,busy=aiBusy.get(active().id),abort=$('aiAbort'),retry=$('aiRetry');
+ let show=compose21ManualKey===key||(!dismissed&&focus);
+ if(toolbar)toolbar.hidden=!show;
+ if(toggle){toggle.setAttribute('aria-expanded',String(show));toggle.title=show?'收起聊天工具':'展开聊天工具';toggle.setAttribute('aria-label',toggle.title);toggle.textContent=show?'⌄':'⋯'}
+ if(send){let mode=!show&&!hasText&&abort?'abort':!show&&!hasText&&!busy&&retry?'retry':'send';send.dataset.compose21Mode=mode;send.textContent=mode==='abort'?'停止':mode==='retry'?'重试':'发送';send.disabled=mode==='send'?!!busy:false;send.setAttribute('aria-label',mode==='abort'?'停止生成回复':mode==='retry'?'重试角色回复':'发送消息')}
+ if(status){let text=status.textContent||'',problem=/未生成回复|未保存|已停止|失败|出错|等待|不可用/.test(text);status.hidden=!show&&!busy&&!problem}
+ compose21Grow(field);compose21Layout(pin);
+}
+const compose21BaseOpenChat=v9OpenChat;
+v9OpenChat=function(a,...args){compose21UserScroll();compose21RequestEntry(a);return compose21BaseOpenChat(a,...args)};
+// Explicit user navigation always invalidates queued composer auto-pin work.
+const compose21BaseJump=jump,compose21BaseSearchJump=v91Jump,compose21BaseQuickScroll=chat103Scroll,compose21BaseAfterChange=chat103AfterChange;
+// A background save can refresh the virtualized DOM before the old jump's
+// delayed callback finds its message. Place the explicitly selected chunk
+// immediately as well, so an overlapping refresh captures the correct anchor.
+function compose21PlaceTarget(index){
+ let a=active(),v=scroll19View,i=Number(index);if(!a||tab!=='chat'||spaceState||v?.key!==compose21Key(a)||!Number.isInteger(i)||i<0||i>=v.total)return;
+ scroll19Ensure(v,i);let el=scroll19Node(v,i);if(!el)return;
+ let r=el.getBoundingClientRect(),viewBottom=compose21Visible()?$('aiDock').getBoundingClientRect().top:window.innerHeight;
+ let offset=Math.max(90,(viewBottom-r.height)/2),y=window.scrollY+r.top-offset;
+ window.scrollTo(0,Math.max(0,y));el.classList.add('target');setTimeout(()=>el.classList.remove('target'),3200);scroll19Schedule();
+}
+jump=function(...args){compose21UserScroll();let out=compose21BaseJump(...args);compose21PlaceTarget(args[0]);return out};
+v91Jump=function(...args){compose21UserScroll();let out=compose21BaseSearchJump(...args);compose21PlaceTarget(args[0]);return out};
+chat103Scroll=function(...args){compose21UserScroll();return compose21BaseQuickScroll(...args)};
+chat103AfterChange=function(...args){compose21UserScroll();let out=compose21BaseAfterChange(...args);if(args[1]!=null)compose21PlaceTarget(args[1]);return out};
+if(window.Emei&&typeof window.Emei.kunlun==='function'){
+ const compose21BaseEmeiOpen=window.Emei.kunlun;
+ window.Emei.kunlun=function(a,role='assistant',target='chat',...args){if(target==='chat'&&role==='assistant'){compose21UserScroll();compose21RequestEntry(a)}return compose21BaseEmeiOpen.call(this,a,role,target,...args)}
+}
+const compose21BaseRender=render;
+render=function(...args){
+ compose21RenderDepth++;
+ try{return compose21BaseRender.apply(this,args)}
+ finally{compose21RenderDepth--;if(!compose21RenderDepth){compose21RenderedKey=tab==='chat'&&active()?compose21Key():null;compose21Layout(false)}}
+};
+const compose21BaseComposer=aiRenderComposer;
+aiRenderComposer=function(...args){
+ let old=$('aiText'),dock=$('aiDock'),a=active(),key=compose21Key(a),visible=tab==='chat'&&!!a;
+ let same=!!(dock&&old&&dock.dataset.compose21Key===key),focused=same&&document.activeElement===old,busy=a&&aiBusy.get(a.id);
+ // Don't interrupt an unfinished IME composition because an unrelated
+ // live-space notification refreshed the chat. Rebind immediately afterwards.
+ if(visible&&same&&focused&&old.dataset.compose21Composing==='1'&&!busy){
+  compose21Deferred=true;return;
+ }
+ let selection=focused?{start:old.selectionStart,end:old.selectionEnd,direction:old.selectionDirection,scroll:old.scrollTop}:null;
+ let pin=!compose21RenderDepth&&compose21NearBottom();
+ if(visible){aiComposerOpen.add(a.id);if(dock?.dataset.compose21Key!==key){compose21ManualKey='';compose21DismissKey='';compose21KeyboardPin=null}}
+ // All pre-existing click handlers, retry guards, provider settings, status
+ // and the navigation sidebar still originate from the previous composer.
+ let result=compose21BaseComposer.apply(this,args);
+ dock=$('aiDock');let field=$('aiText');
+ if(!dock||!visible||!field){if(dock)dock.dataset.compose21Key='';compose21Layout(false);return result}
+ dock.classList.add('compose21-active');dock.dataset.compose21Key=key;
+ let toolbar=$('aiContextBtn')?.closest('.ai-dock-row'),row=field.closest('.ai-dock-row'),status=dock.querySelector('.ai-status');
+ toolbar?.classList.add('compose21-toolbar');row?.classList.add('compose21-main-row');status?.classList.add('compose21-status');
+ field.rows=1;field.classList.add('compose21-text');field.setAttribute('aria-label','聊天输入框');
+ let toggle=document.createElement('button');toggle.id='compose21ToolsToggle';toggle.type='button';toggle.textContent='⋯';toggle.setAttribute('aria-label','展开聊天工具');toggle.setAttribute('aria-expanded','false');
+ row?.prepend(toggle);
+ const update=()=>{if(field.isConnected)compose21Refresh()};
+ const close=()=>{
+  compose21ManualKey='';compose21DismissKey=key;field.blur();update()
+ };
+ toggle.onclick=()=>{if(toolbar&&!toolbar.hidden){close();return}compose21DismissKey='';compose21ManualKey=key;update()};
+ if($('aiCloseChat'))$('aiCloseChat').onclick=close;
+ // Let controls commit their click before a focus-out hides the toolbar.
+ // Each newly created toolbar/input row owns its listeners. Pointer focus
+ // protection prevents a button moving away when the keyboard dismisses.
+ for(let btn of dock.querySelectorAll('button')){btn.addEventListener('pointerdown',e=>e.preventDefault());btn.addEventListener('mousedown',e=>e.preventDefault())}
+ field.addEventListener('focus',()=>{
+  compose21DismissKey='';if(compose21NearBottom())compose21KeyboardPin={key,epoch:compose21Epoch,until:performance.now()+900};update()
+ });
+ field.addEventListener('blur',()=>{setTimeout(()=>{if(field.isConnected&&document.activeElement!==field)update()},130)});
+ field.addEventListener('compositionstart',()=>field.dataset.compose21Composing='1');
+ field.addEventListener('compositionend',()=>{field.dataset.compose21Composing='0';update();if(compose21Deferred){compose21Deferred=false;queueMicrotask(()=>{if(field.isConnected)aiRenderComposer()})}});
+ field.addEventListener('input',()=>{compose21DismissKey='';update()});
+ let send=$('aiSend'),sendOriginal=send?.onclick;
+ if(send)send.onclick=e=>{
+  let mode=send.dataset.compose21Mode;
+  if(mode==='abort'){return $('aiAbort')?.click()}
+  if(mode==='retry'){return $('aiRetry')?.click()}
+  if(!field.value.trim())return;
+  compose21ManualKey='';compose21DismissKey=key;
+  // Blur the old field, keeping the draft map until the normal send commits.
+  field.blur();return sendOriginal?.call(send,e);
+ };
+ // Old Ctrl/Cmd+Enter path remains unchanged. Preserve focus and cursor on
+ // non-send re-renders only; never move the cursor across archives.
+ if(selection&&!busy&&field.value===old.value){
+  try{field.focus({preventScroll:true});field.setSelectionRange(selection.start,selection.end,selection.direction);field.scrollTop=selection.scroll}catch(_){}
+ }
+ compose21Observe();compose21Refresh(pin);return result;
+};
+document.addEventListener('pointerdown',e=>{
+ if(!compose21ManualKey||e.target?.closest?.('#aiDock,#sheetback'))return;
+ compose21ManualKey='';compose21Refresh()
+},{passive:true});
 
 (async()=>{try{readerSettings={...DEFAULT_READER,...JSON.parse(localStorage.getItem('LydiaReaderSettings')||'{}')};applyReaderSettings();archives=await all();excerpts=await allExcerpts();archives.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));activeId=archives[0]?.id||null;tab='home';render();const top=$('app').querySelector('.top');top.classList.add('collapsed');$('menuToggle').textContent='☰';window.Emei.init();sync17Start()}catch(e){console.error('昆仑启动失败：',e);$('chatTitle').textContent='档案馆暂时无法读取本地数据';$('chatSubtitle').textContent='你的数据没有被删除。请关闭其他档案馆页面后重新打开，或检查浏览器本地存储权限。';$('chat').innerHTML='<div class="empty"><div class="ornament">⚠</div><strong>本地数据库暂时无法打开</strong><p>请不要清除网站数据。关闭其他打开着的档案馆页面，再重新载入本页。若仍然失败，请把这个提示告诉我。</p></div>'}finally{document.getElementById('emeiBoot20')?.remove()}})();
 </script></body></html>
