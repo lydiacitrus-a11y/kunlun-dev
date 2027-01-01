@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4f1e9"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="峨眉"><meta name="application-name" content="峨眉"><link rel="manifest" href="./manifest-emei-v12.json"><link rel="icon" type="image/png" sizes="180x180" href="./emei-silver-v12-180.png"><link rel="icon" type="image/png" sizes="192x192" href="./emei-silver-v12-192.png"><link rel="icon" type="image/png" sizes="512x512" href="./emei-silver-v12-512.png"><link rel="apple-touch-icon" sizes="180x180" href="./emei-silver-v12-180.png"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>峨眉 · 私人角色世界 V2.3</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4f1e9"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="峨眉"><meta name="application-name" content="峨眉"><link rel="manifest" href="./manifest-emei-v12.json"><link rel="icon" type="image/png" sizes="180x180" href="./emei-silver-v12-180.png"><link rel="icon" type="image/png" sizes="192x192" href="./emei-silver-v12-192.png"><link rel="icon" type="image/png" sizes="512x512" href="./emei-silver-v12-512.png"><link rel="apple-touch-icon" sizes="180x180" href="./emei-silver-v12-180.png"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>峨眉 · 私人角色世界 V2.4</title>
 
 <style id="emei20-boot">
 #emeiBoot20{position:fixed;inset:0;z-index:30000;background:radial-gradient(ellipse at 60% 28%,#f2ebf7,#e3dced 52%,#f6f0e9);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#524560;font-family:serif}
@@ -10,8 +10,8 @@
 .em20-art-loading{text-align:left}.em20-stock-placeholder{display:block;width:100%;height:100%;color:var(--em-muted);font-size:10px}
 @media(prefers-reduced-motion:reduce){.em20-load-line:after{animation:none}}
 </style>
-<link id="emei23Styles" rel="stylesheet" href="./emei-ui-v23.css" media="print" onload="this.media='all';window.emei23StylesReady=true" onerror="window.emei23StylesFailed=true">
-<link rel="preload" as="script" href="./emei-core-v23.js">
+<link id="emei23Styles" rel="stylesheet" href="./emei-ui-v24.css" media="print" onload="this.media='all';window.emei23StylesReady=true" onerror="window.emei23StylesFailed=true">
+<link rel="preload" as="script" href="./emei-core-v24.js">
 <script>
 window.emeiBoot23Phase=function(msg){const n=document.querySelector('#emeiBoot20 p');if(n)n.textContent=msg};
 function emeiBoot23Error(msg){window.emeiBoot23Phase(msg);const b=document.querySelector('#emeiBoot23Retry');if(b)b.hidden=false}
@@ -478,6 +478,6 @@ html body.space-open #app.v9-chat .content{
 (function loadEmei23(){
  if(window.emei23StylesFailed)return emeiBoot23Error('样式暂时无法加载，请重试。');
  if(!window.emei23StylesReady)return setTimeout(loadEmei23,40);
- const node=document.createElement('script');node.src='./emei-core-v23.js';node.onerror=()=>emeiBoot23Error('程序暂时无法加载，请重试。');document.body.append(node);
+ const node=document.createElement('script');node.src='./emei-core-v24.js';node.onerror=()=>emeiBoot23Error('程序暂时无法加载，请重试。');document.body.append(node);
 })();
 </script></body></html>
